@@ -44,3 +44,14 @@ function prowebcare_woocommerce_wrapper_open() {
 function prowebcare_woocommerce_wrapper_close() {
 	echo '</main>';
 }
+
+/**
+ * Give the cart, checkout and account pages the wide width.
+ *
+ * @param bool $is_wide Whether the page is wide.
+ * @return bool
+ */
+function prowebcare_woocommerce_wide_pages( $is_wide ) {
+	return $is_wide || is_cart() || is_checkout() || is_account_page();
+}
+add_filter( 'prowebcare_is_wide_content', 'prowebcare_woocommerce_wide_pages' );

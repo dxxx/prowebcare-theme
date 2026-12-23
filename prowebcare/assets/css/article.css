@@ -1,0 +1,16 @@
+/*
+ * Blog article text: the plain template and Elementor's Post Content widget.
+ * :where() keeps every rule weak, so any style set in the builder or the child theme wins.
+ */
+:where(.single-post) :where(.entry-content, .elementor-widget-theme-post-content) {
+	& :where(h2) { margin-block: 1.8em .5em; }
+	& :where(h3) { margin-block: 1.5em .4em; }
+	& :where(p, ul, ol, table, blockquote, figure) { margin-block: 0 1.2em; }
+	& :where(li) { margin-block-end: .4em; }
+	& :where(blockquote) { margin-inline: 0; padding-inline-start: 1.2em; border-inline-start: 4px solid var(--brand-accent); }
+	& :where(table) { width: 100%; border-collapse: collapse; }
+	& :where(th, td) { padding: .6em .8em; border: 1px solid var(--brand-border); text-align: start; vertical-align: top; }
+	& :where(th) { background: var(--brand-surface); }
+	& :where(figcaption) { color: var(--brand-muted); font-size: .875em; }
+	& :where(h2, h3, h4)[id] { scroll-margin-block-start: 100px; }
+}

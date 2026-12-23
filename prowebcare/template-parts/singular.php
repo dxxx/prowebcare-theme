@@ -12,11 +12,17 @@ while ( have_posts() ) :
 
 	// Until the password is entered, WordPress shows its own form instead of the builder's content.
 	$prowebcare_is_builder = ! post_password_required() && prowebcare_is_builder_content( get_the_ID() );
+	$prowebcare_class      = $prowebcare_is_builder ? ' site-main--builder' : ( prowebcare_is_wide_content( get_the_ID() ) ? ' site-main--wide' : '' );
 	?>
-	<main class="site-main<?php echo $prowebcare_is_builder ? ' site-main--builder' : ''; ?>">
+	<main class="site-main<?php echo esc_attr( $prowebcare_class ); ?>">
 		<article <?php post_class(); ?>>
 			<?php if ( ! $prowebcare_is_builder ) : ?>
 				<?php the_title( '<h1 class="entry-title">', '</h1>' ); ?>
+				<?php
+				if ( 'post' === get_post_type() ) {
+					prowebcare_post_meta();
+				}
+				?>
 			<?php endif; ?>
 
 			<div class="entry-content">

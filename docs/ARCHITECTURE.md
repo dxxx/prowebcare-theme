@@ -34,6 +34,22 @@ template-parts/<part>.php
 - **Sizes:** content and wide width are set once, in `theme.json`. The stylesheet reads them from there.
 - **Skip link:** its target is an empty element after the header, so it also works on Elementor full-width pages.
 
+## One settings file per site (1.1)
+
+Researched in the code of recent client rebuilds: each had its own copy of the same login, email, font, tracking and call bar code, and phone numbers typed into many files.
+
+| Option | For | Against | Verdict |
+|---|---|---|---|
+| Copy the code into every child theme | easy to change per site | a fix must be repeated on every site | rejected |
+| Settings page in the dashboard | clients can edit | more code, a database entry, easy to break the look | rejected |
+| **Values in the child, code in the parent** | one update reaches every site; the file is in version control | needs file access | **chosen** |
+
+- `prowebcare/inc/site.php` reads the child's `site.php` once. Missing colours are worked out from the accent, with readable text on it and a darker shade for links if the accent is too light.
+- Without an accent colour every feature is off, so installing the theme never changes a site by surprise.
+- A child can replace any feature stylesheet by having a file with the same path.
+- **Placeholders:** pictures already come with a width and height, so the browser keeps their place. A small script in the head marks each one as it arrives; until then CSS draws the shimmer. Text is never hidden, because that would make the page slower to read and harm search ranking.
+- **`<main>` on Elementor pages:** Elementor prints none, so the adapter adds it unless the page was built with its own.
+
 ## Data, security
 
-The theme stores nothing, has no options, no forms and no remote calls. `Update URI: false` stops WordPress.org from ever offering another theme as its update.
+The theme has no options page, no forms and no remote calls. The only thing it can write is Elementor's Site Settings, and only through `wp prowebcare kit --apply`. `Update URI: false` stops WordPress.org from ever offering another theme as its update.

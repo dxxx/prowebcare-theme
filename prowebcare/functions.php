@@ -13,6 +13,10 @@ defined( 'ABSPATH' ) || exit;
 require get_template_directory() . '/inc/setup.php';
 require get_template_directory() . '/inc/assets.php';
 require get_template_directory() . '/inc/template-tags.php';
+require get_template_directory() . '/inc/site.php';
+require get_template_directory() . '/inc/front.php';
+require get_template_directory() . '/inc/login.php';
+require get_template_directory() . '/inc/email.php';
 
 if ( is_admin() ) {
 	require get_template_directory() . '/inc/admin.php';
@@ -25,4 +29,8 @@ if ( did_action( 'elementor/loaded' ) ) {
 
 if ( class_exists( 'WooCommerce' ) ) {
 	require get_template_directory() . '/inc/woocommerce.php';
+}
+
+if ( defined( 'WP_CLI' ) && WP_CLI ) {
+	require get_template_directory() . '/inc/cli.php';
 }

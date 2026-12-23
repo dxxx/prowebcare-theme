@@ -1,0 +1,33 @@
+/*
+ * Placeholders. A picture, map or embedded video shows a grey shape in its exact place, with a light
+ * moving from left to right, until it arrives. Text is never hidden: it comes with the page.
+ *
+ * The shape needs the width and height WordPress and Elementor put on images. The class
+ * .is-loaded comes from the small script in inc/front.php. Without JavaScript nothing shimmers.
+ */
+.has-placeholders :is(img, iframe)[width][height]:not(.is-loaded, .custom-logo, [src$=".svg"], [width="1"], [hidden]),
+.has-placeholders :is(.elementor-custom-embed > iframe, iframe.elementor-video-iframe):not(.is-loaded),
+.has-placeholders:not(.slots-over) .prowebcare-slot:empty {
+	background: var(--brand-placeholder, #ececee) linear-gradient(90deg, transparent 30%, rgba(255, 255, 255, .7) 50%, transparent 70%) no-repeat 0 0 / 200% 100%;
+	animation: prowebcare-shimmer 1.4s linear infinite var(--shimmer-direction, normal);
+}
+
+/* For an empty box another service fills later, like reviews or a calendar: <div class="prowebcare-slot"></div> */
+.has-placeholders:not(.slots-over) .prowebcare-slot:empty { min-height: var(--slot-height, 320px); border-radius: 8px; }
+
+@keyframes prowebcare-shimmer {
+	from { background-position: 200% 0; }
+	to { background-position: -100% 0; }
+}
+[dir="rtl"] { --shimmer-direction: reverse; }
+
+/* One timing for every button: quick colour, a small press. */
+:where(.elementor-button, .ff-btn, .wp-element-button, .woocommerce .button) { transition: background-color .18s ease, color .18s ease, border-color .18s ease, transform .06s ease; }
+:where(.elementor-button, .ff-btn, .wp-element-button, .woocommerce .button):active { transform: scale(.98); }
+
+@media (prefers-reduced-motion: reduce) {
+	.has-placeholders :is(img, iframe)[width][height]:not(.is-loaded, .custom-logo, [src$=".svg"], [width="1"], [hidden]),
+	.has-placeholders :is(.elementor-custom-embed > iframe, iframe.elementor-video-iframe):not(.is-loaded),
+	.has-placeholders:not(.slots-over) .prowebcare-slot:empty { animation: none; background-image: none; }
+	:where(.elementor-button, .ff-btn, .wp-element-button, .woocommerce .button):active { transform: none; }
+}

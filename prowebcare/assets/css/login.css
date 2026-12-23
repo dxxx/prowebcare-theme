@@ -1,0 +1,189 @@
+/*
+ * The login screen in the site's look. Loaded after WordPress's own login stylesheet.
+ * The --brand-* values and the two texts after the name come from site.php of the child theme.
+ */
+:root { --login-radius: 12px; --login-radius-small: 8px; }
+
+body.login {
+	background: var(--brand-surface);
+	color: var(--brand-text);
+	font-family: var(--brand-font-body, system-ui, sans-serif);
+}
+body.login::before {
+	content: "";
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 4px;
+	background: var(--brand-accent);
+}
+.login #login {
+	width: 380px;
+	max-width: calc(100% - 32px);
+	padding: 9vh 0 32px;
+}
+
+/* Logo: the name comes from login_headertext, the accent word and the tagline from the tokens.
+   Scoped to #login > h1: WordPress prints a second, screen-reader-only h1 that must not get the tagline. */
+#login > h1 {
+	margin: 0 0 28px;
+	text-align: center;
+}
+#login > h1::after {
+	display: block;
+	margin-top: 4px;
+	font: 400 13px/1.4 var(--brand-font-body, system-ui, sans-serif);
+	color: var(--brand-muted);
+}
+.login h1 a,
+#login > h1 a {
+	display: inline;
+	width: auto;
+	height: auto;
+	margin: 0;
+	padding: 0;
+	overflow: visible;
+	background: none;
+	text-indent: 0;
+	font: 700 26px/1.15 var(--brand-font-head, system-ui, sans-serif);
+	color: var(--brand-text);
+	text-decoration: none;
+}
+#login > h1 a::after { color: var(--brand-link); }
+.login h1 a:focus { box-shadow: none; outline: 2px solid var(--brand-link); outline-offset: 4px; border-radius: 4px; }
+
+/* Card */
+.login form {
+	margin: 0;
+	padding: 28px 28px 30px;
+	background: var(--brand-card);
+	border: 1px solid var(--brand-border);
+	border-radius: var(--login-radius);
+}
+.login form p { margin-bottom: 0; }
+.login label {
+	display: inline-block;
+	margin-bottom: 8px;
+	font: 700 14px/1.4 var(--brand-font-body, system-ui, sans-serif);
+	color: var(--brand-text);
+}
+
+/* Fields: mirror the site's lead-form inputs */
+.login form .input,
+.login input[type="text"],
+.login input[type="email"],
+.login input[type="password"] {
+	min-height: 0;
+	margin: 0 0 18px;
+	padding: 12px 14px;
+	background: var(--brand-card);
+	border: 1px solid var(--brand-input-border);
+	border-radius: var(--login-radius-small);
+	box-shadow: none;
+	font: 400 16px/1.4 var(--brand-font-body, system-ui, sans-serif);
+	color: var(--brand-text);
+}
+.login form .input:focus,
+.login input[type="text"]:focus,
+.login input[type="email"]:focus,
+.login input[type="password"]:focus,
+.login #pass1:focus,
+.login #pass1-text:focus {
+	border-color: var(--brand-link);
+	box-shadow: 0 0 0 1px var(--brand-link);
+	outline: 0;
+}
+.login .wp-pwd input.password-input { padding-right: 50px; }
+.login .button.wp-hide-pw {
+	top: 0;
+	right: 0;
+	width: 47px;
+	height: 47px;
+	min-height: 0;
+	border: 0;
+	border-radius: 0 var(--login-radius-small) var(--login-radius-small) 0;
+	background: transparent;
+	color: var(--brand-muted);
+}
+.login .button.wp-hide-pw:hover,
+.login .button.wp-hide-pw:focus { color: var(--brand-link); background: transparent; }
+.login .button.wp-hide-pw:focus { box-shadow: inset 0 0 0 2px var(--brand-link); }
+
+/* "Remember me": native checkbox in the brand colour (core draws its own tick via ::before — switch it off) */
+.login form .forgetmenot { float: none; margin: 0 0 18px; }
+.login form .forgetmenot label { margin: 0; font-weight: 400; }
+.login input[type="checkbox"] {
+	-webkit-appearance: checkbox;
+	appearance: auto;
+	width: 16px;
+	height: 16px;
+	margin: 0; margin-inline-end: 6px;
+	accent-color: var(--brand-accent);
+	vertical-align: -3px;
+}
+.login input[type="checkbox"]:checked::before { content: none; }
+
+/* Button: the site's primary button (.wp-core-ui selector needed to out-specify core) */
+.login form .submit { margin: 0; }
+.login .button-primary,
+.wp-core-ui.login .button-primary {
+	float: none;
+	width: 100%;
+	min-height: 0;
+	height: auto;
+	padding: 14px 24px;
+	border: 0;
+	border-radius: var(--login-radius-small);
+	background: var(--brand-accent);
+	box-shadow: none;
+	text-shadow: none;
+	font: 700 16px/1.2 var(--brand-font-head, system-ui, sans-serif);
+	color: var(--brand-on-accent);
+	transition: background-color 0.2s;
+}
+.login .button-primary:hover,
+.login .button-primary:focus,
+.wp-core-ui.login .button-primary:hover,
+.wp-core-ui.login .button-primary:focus { background: var(--brand-accent-dark); color: var(--brand-on-accent-dark); }
+.login .button-primary:focus-visible,
+.wp-core-ui.login .button-primary:focus-visible { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--brand-link); }
+
+/* Notices */
+.login .message,
+.login .notice,
+.login .success,
+.login #login_error {
+	margin: 0 0 18px;
+	padding: 12px 14px;
+	background: var(--brand-card);
+	border: 1px solid var(--brand-border);
+	border-left: 4px solid var(--brand-accent);
+	border-radius: var(--login-radius-small);
+	box-shadow: none;
+	font-size: 14px;
+	line-height: 1.5;
+}
+.login #login_error,
+.login .notice-error { border-left-color: #d9534f; }
+.login .success { border-left-color: #00a32a; }
+
+/* Links under the card */
+.login #nav,
+.login #backtoblog {
+	margin: 18px 0 0;
+	padding: 0;
+	text-align: center;
+	font-size: 14px;
+}
+.login .privacy-policy-page-link { margin: 26px 0 0; font-size: 13px; }
+.login #nav a,
+.login #backtoblog a,
+.login .privacy-policy-page-link a {
+	color: var(--brand-muted);
+	text-decoration: underline;
+	text-underline-offset: 0.15em;
+}
+.login #nav a:hover,
+.login #backtoblog a:hover,
+.login .privacy-policy-page-link a:hover { color: var(--brand-link); }

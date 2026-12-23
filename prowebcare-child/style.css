@@ -1,11 +1,11 @@
 /*
 Theme Name:        ProWebCare Child
 Theme URI:         https://github.com/dxxx/prowebcare-theme
-Description:       Starter child theme for ProWebCare. Put one site's own styles and code here, so the parent can be updated safely.
+Description:       Starter child theme for ProWebCare. Fill in site.php with one site's name, colours and fonts; add its own styles and code here.
 Author:            ProWebCare
 Author URI:        https://prowebcare.com
 Template:          prowebcare
-Version:           1.0.1
+Version:           1.1.0
 Requires at least: 6.6
 Tested up to:      7.2
 Requires PHP:      7.4
@@ -15,4 +15,7 @@ Text Domain:       prowebcare-child
 Update URI:        false
 */
 
-/* Site styles below. They beat the parent's styles without !important. */
+/* Site styles below. They beat the parent's basic styles without !important.
+   To restyle a feature such as forms, copy its file from the parent to the same path here, for example assets/css/forms.css. */
+
+/* The colours and fonts from site.php are ready to use: var(--brand-accent), var(--brand-text), var(--brand-font-head) ... */

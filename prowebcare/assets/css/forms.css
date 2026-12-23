@@ -1,0 +1,11 @@
+/* Fluent Forms in the site's colours. Unlayered, because the plugin's own CSS is too. */
+.fluentform {
+	--fluentform-primary: var(--brand-accent);
+	--fluentform-secondary: var(--brand-text);
+	--fluentform-border-color: var(--brand-input-border);
+}
+/* 16px: phones zoom the whole page into a smaller field. */
+.fluentform .ff-el-form-control { font-family: inherit; font-size: 16px; line-height: 1.4; }
+.fluentform .ff-el-form-control:focus-visible { outline: 2px solid var(--brand-link); outline-offset: 1px; }
+.fluentform .ff-btn-submit:not(.ff_btn_no_style):not(.wpf_has_custom_css) { background-color: var(--brand-accent); border-color: var(--brand-accent); color: var(--brand-on-accent); font-family: inherit; }
+.fluentform .ff-btn-submit:not(.ff_btn_no_style):not(.wpf_has_custom_css):is(:hover, :focus-visible) { background-color: var(--brand-accent-dark); border-color: var(--brand-accent-dark); color: var(--brand-on-accent-dark); opacity: 1; }

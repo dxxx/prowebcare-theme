@@ -1,0 +1,13 @@
+/* Call and book buttons at the bottom of the screen, on phones only. */
+.prowebcare-call-bar { display: none; }
+@media (max-width: 767px) {
+	.prowebcare-call-bar { position: fixed; inset: auto 0 0; z-index: 990; display: flex; gap: 1px; background: var(--brand-card); padding-block-end: env(safe-area-inset-bottom); }
+	/* One line, so the height is known. A longer label gets more of the width. */
+	.prowebcare-call-bar a { flex: 1 1 auto; min-width: 0; padding: 16px 8px; overflow: hidden; background: var(--brand-accent); font-size: 15px; font-weight: 700; line-height: 18px; text-align: center; text-decoration: none; text-overflow: ellipsis; white-space: nowrap; }
+	/* Three times the class: Elementor's own link colour must not win here. */
+	.prowebcare-call-bar.prowebcare-call-bar.prowebcare-call-bar a { color: var(--brand-on-accent); }
+	.prowebcare-call-bar a:focus-visible { outline: 2px solid var(--brand-on-accent); outline-offset: -4px; }
+	/* Room for the bar, so it never covers the end of the page or the field in use. */
+	html { scroll-padding-block-end: calc(50px + env(safe-area-inset-bottom)); }
+	body { padding-block-end: calc(50px + env(safe-area-inset-bottom)); }
+}

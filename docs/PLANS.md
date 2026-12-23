@@ -1,6 +1,6 @@
 # ProWebCare theme: plans
 
-> In force: move from 1.0 to a first real site.
+> In force: move from 1.1 to a first real site.
 
 - **Goal:** use the theme on one staging site without a visible change.
 - **Done when:** header, footer, page, post, archive, search, 404 and shop look the same as before, with one H1 per page.

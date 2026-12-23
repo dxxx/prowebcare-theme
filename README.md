@@ -25,6 +25,7 @@ For a client site, rename the child folder and its `Theme Name` first, so each s
 | `prowebcare/index.php` | the only page template: picks the area to draw |
 | `prowebcare/template-parts/` | plain header, footer, page, list and 404 |
 | `prowebcare/inc/builders/` | one file per page builder |
+| `screenshot.svg`, `screenshot.png` | theme image: the SVG winks on the Themes screen while the theme is active, the PNG is the still fallback |
 | `prowebcare/theme.json` | content width and wide width |
 | `prowebcare-child/` | starter child theme |
 | `bin/build.sh` | checks the PHP and makes both zips |

@@ -1,0 +1,67 @@
+/*
+ * ProWebCare base styles.
+ *
+ * Looks sit in a cascade layer. Unlayered CSS always beats layered CSS, so Elementor,
+ * plugins and the child theme win without !important or long selectors.
+ * Page width sits outside the layer, see the note there.
+ */
+@layer prowebcare {
+
+	/* Document */
+	*, ::before, ::after { box-sizing: border-box; }
+	html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+	body { margin: 0; font-family: system-ui, sans-serif; line-height: 1.6; overflow-wrap: break-word; }
+	img, video { max-width: 100%; height: auto; }
+	iframe { max-width: 100%; }
+	pre { overflow-x: auto; }
+	button, input, select, textarea { font: inherit; }
+
+	/* Accessibility */
+	.screen-reader-text:not(:focus) { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+	#content:focus { outline: 0; }
+
+	/* Plain header and footer */
+	.site-header, .site-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; max-width: calc(var(--wp--style--global--wide-size, 1200px) + 40px); margin-inline: auto; padding: 20px; }
+	.site-name { font-size: 1.25rem; font-weight: 700; color: inherit; }
+	.site-nav ul { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0; padding: 0; list-style: none; }
+
+	/* Classes WordPress puts in content */
+	.alignleft { float: left; margin: 0 24px 16px 0; }
+	.alignright { float: right; margin: 0 0 16px 24px; }
+	.aligncenter { display: block; margin-inline: auto; }
+	.wp-caption { max-width: 100%; }
+	.wp-caption-text, .gallery-caption { font-size: .875em; }
+	.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; }
+	.gallery-item { margin: 0; }
+}
+
+/*
+ * Page width, for pages no builder made. Sizes come from theme.json.
+ *
+ * Not in the layer: WordPress resets figure margins in unlayered CSS, which would push
+ * images off centre. Every block centres itself in a full-width parent, so alignfull
+ * needs no 100vw and never causes sideways scrolling.
+ */
+:root {
+	--prowebcare-content: min(var(--wp--style--global--content-size, 760px), 100% - 40px);
+	--prowebcare-wide: min(var(--wp--style--global--wide-size, 1200px), 100% - 40px);
+}
+.site-main:where(:not(.site-main--builder)) { padding-block: 40px; }
+.site-main--wide { max-width: var(--prowebcare-wide); margin-inline: auto; }
+.site-main:where(:not(.site-main--wide)) > :where(:not(article:not(.list-item))),
+.site-main:where(:not(.site-main--builder)) > article:where(:not(.list-item)) > :where(:not(.entry-content)),
+.site-main:where(:not(.site-main--builder, .site-main--wide)) .entry-content > * { max-width: var(--prowebcare-content); margin-inline: auto; }
+.site-main:where(:not(.site-main--builder, .site-main--wide)) .entry-content > .alignwide { max-width: var(--prowebcare-wide); }
+.site-main:where(:not(.site-main--builder, .site-main--wide)) .entry-content > .alignfull { max-width: none; }
+.site-main:where(:not(.site-main--builder, .site-main--wide)) .entry-content > .alignleft { margin-left: calc((100% - var(--prowebcare-content)) / 2); margin-right: 24px; }
+.site-main:where(:not(.site-main--builder, .site-main--wide)) .entry-content > .alignright { margin-right: calc((100% - var(--prowebcare-content)) / 2); margin-left: 24px; }
+/* Keep floated images inside the content. */
+.site-main:where(:not(.site-main--builder)) .entry-content { display: flow-root; }
+.site-main--builder > .comments-area { padding-block: 40px; }
+
+/* Older WordPress versions underline every link in unlayered CSS. */
+.site-name { text-decoration: none; }
+
+/* Skip link: shown on keyboard focus. Outside the layer, so link colours set by a builder cannot hide it. */
+.prowebcare-skip-link:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.prowebcare-skip-link:focus { position: fixed; inset-block-start: 8px; inset-inline-start: 8px; z-index: 100000; padding: 12px 20px; background: #fff; color: #000; }

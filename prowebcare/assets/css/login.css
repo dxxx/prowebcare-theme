@@ -47,6 +47,7 @@ body.login::before {
 	background: none;
 	text-indent: 0;
 	font: 700 26px/1.15 var(--brand-font-head, system-ui, sans-serif);
+	font-synthesis-weight: none;
 	color: var(--brand-text);
 	text-decoration: none;
 }
@@ -138,7 +139,7 @@ body.login::before {
 	background: var(--brand-accent);
 	box-shadow: none;
 	text-shadow: none;
-	font: 700 16px/1.2 var(--brand-font-head, system-ui, sans-serif);
+	font: 700 16px/1.2 var(--brand-font-body, system-ui, sans-serif);
 	color: var(--brand-on-accent);
 	transition: background-color 0.2s;
 }

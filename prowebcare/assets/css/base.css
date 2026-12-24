@@ -15,7 +15,7 @@
 	iframe { max-width: 100%; }
 	pre { overflow-x: auto; }
 	button, input, select, textarea { max-width: 100%; font: inherit; }
-	h1, h2, h3, h4, h5, h6 { font-family: var(--brand-font-head, inherit); line-height: 1.25; }
+	h1, h2, h3, h4, h5, h6 { font-family: var(--brand-font-head, inherit); font-synthesis-weight: none; line-height: 1.25; } /* no smeared fake bold when the font has one weight */
 	a { color: var(--brand-link, revert); }
 	.entry-meta { font-size: .875em; }
 
@@ -37,6 +37,14 @@
 	.wp-caption-text, .gallery-caption { font-size: .875em; }
 	.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; }
 	.gallery-item { margin: 0; }
+
+	/* WordPress's own search and comment forms */
+	.search-form { display: flex; flex-wrap: wrap; gap: 8px; }
+	.search-form label { flex: 1 1 220px; }
+	.comment-form > p > label:not([type="checkbox"] + label, [type="radio"] + label) { display: block; margin-block-end: 6px; }
+	.search-field, .search-submit, .comment-form :is([type="text"], [type="email"], [type="url"], textarea, .submit) { min-height: 48px; padding: 10px 16px; border: 1px solid var(--brand-input-border, #767676); border-radius: 6px; }
+	.search-field, .comment-form :is([type="text"], [type="email"], [type="url"], textarea) { width: 100%; background: var(--brand-card, #fff); color: var(--brand-text, #1d2327); }
+	.search-submit, .comment-form .submit { border-color: transparent; background: var(--brand-accent, #1d2327); color: var(--brand-on-accent, #fff); font-weight: 600; cursor: pointer; }
 }
 
 /*
@@ -54,7 +62,11 @@
 .site-main--wide { max-width: var(--prowebcare-wide); margin-inline: auto; }
 .site-main:where(:not(.site-main--wide)) > :where(:not(article:not(.list-item))),
 .site-main:where(:not(.site-main--builder, .site-main--wide)) > article:where(:not(.list-item)) > :where(:not(.entry-content)),
-.site-main:where(:not(.site-main--builder, .site-main--wide)) .entry-content > * { max-width: var(--prowebcare-content); margin-inline: auto; }
+.site-main:where(:not(.site-main--builder, .site-main--wide)) .entry-content > * { max-width: var(--prowebcare-content); }
+/* As WordPress does in its own layouts: !important, or one "margin: 0 0 24px" in a child theme would push that block to the left edge. */
+.site-main:where(:not(.site-main--wide)) > :where(:not(article:not(.list-item))),
+.site-main:where(:not(.site-main--builder, .site-main--wide)) > article:where(:not(.list-item)) > :where(:not(.entry-content)),
+.site-main:where(:not(.site-main--builder, .site-main--wide)) .entry-content > :where(:not(.alignleft, .alignright)) { margin-inline: auto !important; }
 .site-main:where(:not(.site-main--builder, .site-main--wide)) .entry-content > .alignwide { max-width: var(--prowebcare-wide); }
 .site-main:where(:not(.site-main--builder, .site-main--wide)) .entry-content > .alignfull { max-width: none; }
 .site-main:where(:not(.site-main--builder, .site-main--wide)) .entry-content > .alignleft { margin-left: calc((100% - var(--prowebcare-content)) / 2); margin-right: 24px; }
@@ -65,10 +77,13 @@
 .site-main:where(:not(.site-main--builder)) .entry-content { display: flow-root; }
 .site-main--builder > .comments-area { padding-block: 40px; }
 
-/* Visitors who asked for less motion get none, whoever added it. The one place that needs !important. */
+/* Visitors who asked for less motion get none, whoever added it. */
 @media (prefers-reduced-motion: reduce) {
 	*, ::before, ::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* WooCommerce lets the picture shrink to nothing when the cart table is short of room. */
+.woocommerce-page .product-thumbnail img { min-width: 32px; }
 
 /* Older WordPress versions underline every link in unlayered CSS. */
 .site-name { text-decoration: none; }

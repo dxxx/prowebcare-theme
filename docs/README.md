@@ -1,6 +1,6 @@
 # ProWebCare theme
 
-> Base theme and starter child theme for sites built by ProWebCare. Status: live, version 1.1.0.
+> Base theme and starter child theme for sites built by ProWebCare. Status: live, version 1.1.2.
 
 | File | What it holds |
 |---|---|

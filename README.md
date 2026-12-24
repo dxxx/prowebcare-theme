@@ -44,6 +44,7 @@ For a client site, make a renamed child first: `bash bin/new-site.sh acme-site "
 | `prowebcare_render_location` | let a builder print `header`, `footer`, `single` or `archive`; return `true` when it did |
 | `prowebcare_is_builder_content` | say that a post was made with a builder, so the theme adds no title and no width limit |
 | `prowebcare_is_wide_content` | give a page the wide width, as the cart has |
+| `prowebcare_show_comments` | show or hide the comment form; builder pages have none by default |
 | `prowebcare_site` | change the values of `site.php` in code |
 | `prowebcare_content_width` | maximum embed width, 1200 by default |
 

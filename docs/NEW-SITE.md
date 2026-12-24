@@ -47,6 +47,8 @@ For a box that another service fills later (reviews, a calendar), give the empty
 
 ## Before launch
 
+- [ ] `Version` in the child's `style.css` went up with every CSS change. Until it does, browsers and Cloudflare keep serving the old file.
+- [ ] Emails from the site's own plugins were looked at too: a plugin that adds its own heading shows the name twice.
 - [ ] One H1 and one `<main>` on every page type, and the skip link shows on the first Tab press.
 - [ ] No request to `fonts.googleapis.com`.
 - [ ] Every picture has a width and a height. The logo is not lazy loaded. The main picture on top is an image, not a CSS background.

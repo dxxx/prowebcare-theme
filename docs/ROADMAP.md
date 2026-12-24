@@ -6,7 +6,7 @@
 |---|---|---|---|
 | 1 | 1.0 Elementor base | parent, child, Theme Builder areas, WooCommerce wrapper | DONE 2026-12-23 |
 | 2 | 1.1 One settings file per site | `site.php`, login, emails, forms, articles, placeholders, call bar, lead events, Elementor kit command, new-site script | DONE 2026-12-23 |
-| 3 | First client site | child theme on one staging site, compared with the old theme | NEXT |
+| 3 | 1.1.2 First client site | child theme on one staging shop, 40 pages compared with the old theme; fixes for comments on builder pages, centred titles, cart pictures, old builder codes, fake bold, search and comment forms | STAGING DONE 2026-12-24, live switch NEXT |
 | 4 | 1.2 Shop look | product grid, product, cart, checkout and account in the site's colours; needed by every shop rebuild | LATER |
 | 5 | 1.3 Block editor styles | colours, fonts and spacing in `theme.json`, editor looks like the page | LATER |
 | 6 | 2.0 Native block areas | `inc/builders/blocks.php`: header and footer as block template parts, switched on by the child theme | LATER |

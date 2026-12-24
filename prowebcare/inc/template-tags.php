@@ -89,6 +89,68 @@ function prowebcare_post_meta() {
 }
 
 /**
+ * Leave out the codes of a page builder the site no longer has, like [et_pb_section ...].
+ *
+ * After a move from Divi, WPBakery, Avada or Enfold the old text often stays in the database.
+ * WordPress only removes codes it knows, so visitors would read the others as text. The
+ * database is not changed, and codes that still work on this site are left alone.
+ *
+ * Only for content that starts with such a code, as every page made in those builders does.
+ * An article that shows the codes as an example keeps them.
+ *
+ * @param string $text Post content.
+ * @return string
+ */
+function prowebcare_strip_old_codes( $text ) {
+	$text = (string) $text;
+
+	if ( ! preg_match( '/^(?:\s|<p>)*\[((?:et_pb|vc|fusion|av)_\w+)/', $text, $first ) || shortcode_exists( $first[1] ) ) {
+		return $text;
+	}
+
+	// The first three hold encoded code, not text.
+	$clean = preg_replace( '/\[(vc_raw_html|vc_raw_js|fusion_code)\b[^\]]*\].*?\[\/\1\]/s', ' ', $text );
+	$clean = preg_replace_callback(
+		'/\[\/?((?:et_pb|vc|fusion|av)_\w+)[^\]]*\]/',
+		function ( $found ) {
+			return shortcode_exists( $found[1] ) ? $found[0] : ' ';
+		},
+		null === $clean ? $text : $clean
+	);
+
+	return null === $clean ? $text : $clean; // PHP gives null when a text is too much for it.
+}
+add_filter( 'the_content', 'prowebcare_strip_old_codes', 5 );
+
+/**
+ * The same for a post without its own excerpt: WordPress makes one from the raw content.
+ *
+ * @param string  $excerpt Excerpt written by hand, or empty.
+ * @param WP_Post $post    Post.
+ * @return string
+ */
+function prowebcare_clean_excerpt( $excerpt, $post = null ) {
+	$post = get_post( $post );
+
+	if ( '' !== trim( (string) $excerpt ) || ! $post || post_password_required( $post ) ) {
+		return $excerpt;
+	}
+
+	$text = prowebcare_strip_old_codes( $post->post_content );
+	if ( $text === $post->post_content ) {
+		return $excerpt;
+	}
+
+	/** This filter is documented in wp-includes/formatting.php */
+	$length = (int) apply_filters( 'excerpt_length', 55 );
+	/** This filter is documented in wp-includes/formatting.php */
+	$more = apply_filters( 'excerpt_more', ' [&hellip;]' );
+
+	return wp_trim_words( strip_shortcodes( $text ), $length, $more );
+}
+add_filter( 'get_the_excerpt', 'prowebcare_clean_excerpt', 9, 2 );
+
+/**
  * Heading for list pages: blog, archives and search.
  *
  * @return string Safe HTML.

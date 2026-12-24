@@ -38,7 +38,12 @@ while ( have_posts() ) :
 		</article>
 
 		<?php
-		if ( comments_open() || get_comments_number() ) {
+		/*
+		 * A page made in a builder gets none: old sites often have comments left open on pages by accident,
+		 * and a form nobody placed would appear under the design. Blog posts keep theirs.
+		 */
+		$prowebcare_comments = ( comments_open() || get_comments_number() ) && ! ( $prowebcare_is_builder && is_page() );
+		if ( apply_filters( 'prowebcare_show_comments', $prowebcare_comments, get_the_ID() ) ) {
 			comments_template();
 		}
 		?>
